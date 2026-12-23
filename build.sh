@@ -6,6 +6,8 @@
 # Needs elan/lake; elan fetches the toolchain named in lean-toolchain. Log: logs/build-*.log
 set -euo pipefail
 cd "$(dirname "$0")"
+# No core dumps: a Lean process that is killed by a memory limit would otherwise leave a file of many gigabytes.
+command -v prlimit >/dev/null && prlimit --pid $$ --core=1:1 || ulimit -c 0
 mkdir -p logs
 LOG=logs/build-$(date -u +%Y%m%dT%H%M%SZ).log
 exec > >(tee -a "$LOG") 2>&1

@@ -88,7 +88,25 @@ each step uses); `SatKernelRup.lean` reads it and builds the terms.
 
 ### The 13 refutations
 
-@@TABLE@@
+| folder | vertices | girth | case | input clauses | derived clauses | unit propagation steps | parts | source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `N88_G7` | 88 | 7 |  | 5,176 | 4,735 | 13,846 | 1 | 0.23 MB |
+| `N88_G8` | 88 | 8 |  | 14,889 | 16,469 | 523,890 | 3 | 2.02 MB |
+| `N88_G9_P4` | 88 | 9 | P4 | 21,467 | 12,765 | 500,013 | 3 | 1.96 MB |
+| `N88_G9_A4` | 88 | 9 | A4 | 45,179 | 60,244 | 4,350,379 | 11 | 13.49 MB |
+| `N88_G9_P3` | 88 | 9 | P3 | 14,875 | 8,610 | 174,409 | 2 | 0.95 MB |
+| `N88_G9_None` | 88 | 9 | none | 107,326 | 275,649 | 13,824,878 | 33 | 46.40 MB |
+| `N88_G10` | 88 | 10 |  | 23,150 | 15,774 | 265,344 | 2 | 1.47 MB |
+| `N90_G8` | 90 | 8 |  | 1,448 | 1,227 | 3,481 | 1 | 0.06 MB |
+| `N90_G9` | 90 | 9 |  | 67,636 | 68,639 | 5,011,174 | 13 | 16.07 MB |
+| `N90_G10` | 90 | 10 |  | 6,742 | 3,485 | 35,526 | 1 | 0.29 MB |
+| `N92_G9` | 92 | 9 |  | 5,995 | 5,517 | 16,336 | 1 | 0.27 MB |
+| `N92_G10` | 92 | 10 |  | 3,322 | 1,688 | 12,841 | 1 | 0.13 MB |
+| `N94_G11` | 94 | 11 |  | 588 | 424 | 1,223 | 1 | 0.02 MB |
+| **13** | | | | 317,793 | 475,226 | 24,733,340 | 73 | 83.4 MB |
+
+Cases for 88 vertices and girth 9: P4: the cycle has dist(c₀, y₄) ≤ 4. A4: no labelled 9-cycle has that, and this one has dist(y₀, y₄) ≤ 4.
+P3: no labelled 9-cycle has either, and this one has dist(y₀, y₃) ≤ 4. none: no labelled 9-cycle has any of the three.
 
 ## What has to be trusted
 
