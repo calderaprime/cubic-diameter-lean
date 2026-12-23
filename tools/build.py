@@ -324,7 +324,7 @@ def main():
         if not loaded <= compared:
             sys.exit(f'only {len(loaded & compared)} of {len(loaded)} modules were compared')
         print(f'[{now()}] replayed by leanchecker: {total - len(g.above)} modules, by tools/replay.lean: {len(g.above)}; public statements '
-              f'compared with the replayed declarations: {len(loaded & compared)} of {len(loaded)} modules under the latter', flush=True)
+              f'compared with the replayed declarations: {len(loaded & compared)} of the {len(loaded)} modules those {len(g.above)} load', flush=True)
     if a.targets == TARGETS:
         missing = sorted(set(repository_modules()) - done)
         if missing:
