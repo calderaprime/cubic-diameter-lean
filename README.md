@@ -1,141 +1,180 @@
-# N(3,5) ≤ 86: a graph of maximum degree 3 and diameter 5 has at most 86 vertices
+# N(3,5) ≤ 84 and N(3,6) ≤ 182: Lean 4 proofs
 
-A Lean 4 proof. The statement, with Mathlib's definitions only (`Challenge.lean`):
+`N(d,k)` is the largest number of vertices of a graph of maximum degree `d` and diameter `k` (the degree–diameter problem).
+The two theorems, with Mathlib's definitions only (`Challenge.lean`):
 
 ```lean
-theorem n35_le_86 : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
-    ((∀ v, (G.neighborSet v).ncard ≤ 3) ∧ ∀ u v, ∃ p : G.Walk u v, p.length ≤ 5) → n ≤ 86
+theorem n35_le_84 : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+    ((∀ v, (G.neighborSet v).ncard ≤ 3) ∧ ∀ u v, ∃ p : G.Walk u v, p.length ≤ 5) → n ≤ 84
+
+theorem n36_le_182 : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),
+    ((∀ v, (G.neighborSet v).ncard ≤ 3) ∧ ∀ u v, ∃ p : G.Walk u v, p.length ≤ 6) → n ≤ 182
 ```
 
-It is, by definition (`Iff.rfl`, see `Check.lean`), the statement `DegreeDiameter.UpperBound 3 5 86` of the
-[Leaps in Bounds](https://github.com/daniel-munro/leaps-in-bounds) registry. The proof uses no axiom besides `propext`,
-`Classical.choice` and `Quot.sound`: no `sorry`, no `native_decide`, no `bv_decide`. SAT solvers were used to find it, but
-their answers are not trusted: every step of every refutation is a theorem that Lean's kernel checks.
+They are, by definition (`Iff.rfl`, see `Check.lean`), the statements `DegreeDiameter.UpperBound 3 5 84` and `UpperBound 3 6 182` of the
+[Leaps in Bounds](https://github.com/daniel-munro/leaps-in-bounds) registry. The proofs use no axiom besides `propext`,
+`Classical.choice` and `Quot.sound`: no `sorry`, no `native_decide`, no `bv_decide`. SAT solvers were used to find them, but their
+answers are not trusted: every step of every refutation is a theorem that Lean's kernel checks.
 
 ## What was known
 
-`N(3,5)` is the largest number of vertices of a graph of maximum degree 3 and diameter 5 (the degree–diameter problem).
+| | diameter 5 | diameter 6 |
+| --- | --- | --- |
+| largest known graph | 70 vertices | 132 vertices (Exoo 1998) |
+| Moore bound `3·2^k − 2` | 94 | 190 |
+| Bannai and Ito (1981) | ≤ 92 | ≤ 188 |
+| Jørgensen (1992) | ≤ 90 | ≤ 186 |
+| Miller and Pineda-Villavicencio (2009) | ≤ 88 | ≤ 184 |
+| **this proof** | **≤ 84** | **≤ 182** |
 
-| bound | source |
-| --- | --- |
-| `N(3,5) ≥ 70` | von Conta (1983) |
-| `N(3,5) ≤ 94` | the Moore bound |
-| `≤ 92` | Bannai and Ito (1981) |
-| `≤ 90` | Jørgensen (1992) |
-| `≤ 88` | Miller and Pineda-Villavicencio (2009) |
-| `≤ 86` | this proof |
-
-To our knowledge 88 was the best published upper bound (from the table of literature bounds of the Leaps in Bounds registry).
-The proof here does not use the theorems of 1992 or 2009; it starts from the Moore bound.
-
-## Check it yourself
-
-Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, @@DISK@@ of disk and @@RAM@@ of free memory.
-Only Lean is needed: the refutations are committed as Lean files, and no SAT solver or script of ours has to run.
-
-```sh
-git clone <this repository> n35 && cd n35
-./build.sh                  # @@TIME@@
-lake env lean Check.lean    # the statement and the axioms (build.sh ends with this)
-lake comparator             # optional second check in a sandbox, see below
-```
-
-`build.sh` fetches the Mathlib build cache and builds everything, a few modules at a time, then runs `Check.lean`. It can be
-interrupted and run again. `JOBS=n` sets the number of Lean processes (about 1.1 GB each); `SKIP_CACHE=1` skips the download if Mathlib
-is already there. The log, with times and peak memory, goes to `logs/`. (`lake exe cache get && lake build` does the same, but runs as
-many modules at once as there are cores.)
-
-`lake comparator` is part of Lake since Lean 4.36 and needs [bubblewrap](https://github.com/containers/bubblewrap). Following
-`comparator.json`, it builds `Challenge.lean` and `Solution.lean` in a sandbox, checks that `n35_le_86` has the same statement in both,
-that only the three axioms are used, and replays the proof through the kernel. With `--paranoid` it also runs the other
-checkers that come with the toolchain (`lean4lean`, `nanoda` and others). @@COMPARATOR@@
-
-Measured on the machine of the authors (@@HOST@@): @@MEASURED@@
+To our knowledge 88 and 184 were the best published upper bounds (from the table of literature bounds of the registry). The proofs do
+not use the theorems of 1992 or 2009; they start from the Moore bound. On the way they also prove `N(3,5) ≤ 86`, `≤ 88` and `≤ 90`.
 
 ## The idea of the proof
 
-Let G have maximum degree 3, diameter at most 5 and more than 86 vertices.
+Let G have maximum degree 3, diameter at most k (5 or 6) and more vertices than the bound claimed.
 
-**1. Reductions.** A ball of radius 5 has at most 1 + 3 + 6 + 12 + 24 + 48 = 94 vertices, so n ≤ 94. A vertex of degree at most 2 has a ball
-of at most 63 vertices, so G is cubic, and n is even: n is 88, 90, 92 or 94.
+**1. Reductions.** A ball of radius k has at most M = 3·2^k − 2 vertices (94 or 190), and fewer if some vertex has degree at most 2. So G
+is cubic, its number of vertices n is even, and only a few values of n are left: 86 to 94, or 184 to 190.
 
-**2. The shortest cycle.** Let C = c₀ … c_{g−1} be a shortest cycle and y_k the third neighbour of c_k. Every vertex is within distance 5 of
-c₀. Walking out from c₀ without turning back gives a fixed finite pattern, the *region* of a g-cycle: the cycle, with a binary tree
-hanging from each y_k, cut at distance 5 from c₀. There is a map Φ from the region onto the vertices of G. Its number K_g of nodes at
-distance at most 5 is 84, 88, 90, 92, 93, 94 for g = 6, …, 11, so n ≤ K_g. Girth 11 forces n = 94, and girth 12 or more is impossible
-for so many vertices. What is left is: n = 88 with g = 7, 8, 9, 10; n = 90 with g = 8, 9, 10; n = 92 with g = 9, 10; n = 94 with g = 11.
+**2. The shortest cycle.** Let C = c₀ … c_{g−1} be a shortest cycle and y_i the third neighbour of c_i. Every vertex is within distance k
+of c₀. Walking out from c₀ without turning back gives a fixed finite pattern, the *region* of a g-cycle: the cycle with a binary tree
+hanging from each y_i, cut at distance k from c₀. A map Φ sends the region onto the vertices of G, so n is at most the number K_g of
+nodes of the region within distance k. Short girths give K_g < n and are excluded; very long girths contradict the Moore bound. What is
+left is a short list of pairs (n, g).
 
-**3. Almost a picture of G.** In each case Φ identifies at most R = K_g − n of the nodes with earlier ones: R ≤ 5 in all cases used, and R = 0, 2, 4, 5 for
-n = 88. So G is the region, up to a few identifications and the edges at the leaves. Two nodes whose distance in the region is less than g
-have different images.
+**3. Almost a picture of G.** In each case Φ identifies at most R = K_g − n nodes with earlier ones, and R is small. So G is the region,
+up to a few identifications and the edges at the leaves. Two nodes whose distance in the region is less than g have different images.
 
 **4. A finite propositional description.** The variables are statements about G: "dist(Φa, Φb) ≤ f" (with a or b on or next to the cycle),
 "node x repeats an earlier node", "the image of w first occurs at node z", and unary counters "at least j nodes of this block are within
 distance t of s". The clauses come in about thirty families, each a fact that holds in every such graph: the triangle inequality along
-region edges; the girth (a vertex near s has only one neighbour nearer to s, and there are no edges inside a distance layer); a ball of
-radius t has at most 3·2ᵗ − 2 vertices; at most R nodes repeat; and one choice made in the definition of Φ (which of the two children is
-first). All of this is proved by hand in Lean, once, for every graph (`CubicRegionVal.lean`); `docs/ENCODING.md` explains the families.
+region edges; the girth (a vertex near s has only one neighbour nearer to s, and there are no edges inside a distance layer); the number
+of vertices in a ball; at most R nodes repeat; and a choice made in the definition of Φ (which of the two children comes first). This is
+proved by hand in Lean, once, for every graph (`CubicRegionVal.lean`, `CubicRegDVal.lean`); `docs/ENCODING.md` explains the families.
 
-**5. Case splits.** For n = 88 and g = 9 the problem is split by which pairs of nodes near the cycle are at distance at most 4, using the
-rotations and reflections of the cycle (`CubicRegionPlan.lean`). That gives four cases, and 13 sets of clauses in all.
+**5. Case splits.** Large cases are split by which pairs of nodes near the cycle are at which distance, using the rotations and
+reflections of the cycle, and where needed further by cases on single variables (`CubicRegionPlan.lean`, `CubicCases_*.lean`).
 
-**6. Refutations as proof terms.** Each of the 13 clause sets is unsatisfiable. CaDiCaL found proofs of this in the LRAT format: a list of
-new clauses, each with the earlier clauses from which it follows by unit propagation. `SatKernel.lean` turns each new clause into a Lean
-theorem, proved by a term with one function application for each of those earlier clauses; each initial clause is an instance of one of
-the families of step 4, with its side conditions computed by the kernel. So the kernel checks an ordinary (very large) proof. There is no
-verified checker and no reflection, and nothing that is executed is believed. The files of the refutations are compact text (which clauses
-each step uses); `SatKernelRup.lean` reads it and builds the terms.
+**6. Refutations as proof terms.** Each clause set is unsatisfiable. CaDiCaL found proofs of this in the LRAT format: new clauses, each
+with the earlier clauses from which it follows by unit propagation. `SatKernel.lean` (and `SatKernelRup.lean`, a shorter text form)
+turn each new clause into a Lean theorem, proved by a term with one function application for each of those earlier clauses; each initial
+clause is an instance of one of the families of step 4. So the kernel checks an ordinary, very large proof. There is no verified checker
+and no reflection. The commands `sat_part` and `sat_rup` are small elaborators that only write terms: nothing rests on their being right,
+because the kernel rejects a wrong term.
 
-### The 13 refutations
+### The refutations
 
-| folder | vertices | girth | case | input clauses | derived clauses | unit propagation steps | parts | source |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `N88_G7` | 88 | 7 |  | 5,176 | 4,735 | 13,846 | 1 | 0.23 MB |
-| `N88_G8` | 88 | 8 |  | 14,889 | 16,469 | 523,890 | 3 | 2.02 MB |
-| `N88_G9_P4` | 88 | 9 | P4 | 21,467 | 12,765 | 500,013 | 3 | 1.96 MB |
-| `N88_G9_A4` | 88 | 9 | A4 | 45,179 | 60,244 | 4,350,379 | 11 | 13.49 MB |
-| `N88_G9_P3` | 88 | 9 | P3 | 14,875 | 8,610 | 174,409 | 2 | 0.95 MB |
-| `N88_G9_None` | 88 | 9 | none | 107,326 | 275,649 | 13,824,878 | 33 | 46.40 MB |
-| `N88_G10` | 88 | 10 |  | 23,150 | 15,774 | 265,344 | 2 | 1.47 MB |
-| `N90_G8` | 90 | 8 |  | 1,448 | 1,227 | 3,481 | 1 | 0.06 MB |
-| `N90_G9` | 90 | 9 |  | 67,636 | 68,639 | 5,011,174 | 13 | 16.07 MB |
-| `N90_G10` | 90 | 10 |  | 6,742 | 3,485 | 35,526 | 1 | 0.29 MB |
-| `N92_G9` | 92 | 9 |  | 5,995 | 5,517 | 16,336 | 1 | 0.27 MB |
-| `N92_G10` | 92 | 10 |  | 3,322 | 1,688 | 12,841 | 1 | 0.13 MB |
-| `N94_G11` | 94 | 11 |  | 588 | 424 | 1,223 | 1 | 0.02 MB |
-| **13** | | | | 317,793 | 475,226 | 24,733,340 | 73 | 83.4 MB |
+| diameter | vertices | girth | refutations | part files | sources |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 86 | 7 | 10 | 13 | 4 MB |
+| 5 | 86 | 8 | 11 | 36 | 48 MB |
+| 5 | 86 | 9 | 145 | 954 | 1067 MB |
+| 5 | 86 | 10 | 1 | 7 | 9 MB |
+| 5 | 88 | 7 | 1 | 1 | 0.23 MB |
+| 5 | 88 | 8 | 1 | 3 | 2 MB |
+| 5 | 88 | 9 | 4 | 49 | 63 MB |
+| 5 | 88 | 10 | 1 | 2 | 1 MB |
+| 5 | 90 | 8 | 1 | 1 | 0.06 MB |
+| 5 | 90 | 9 | 1 | 13 | 16 MB |
+| 5 | 90 | 10 | 1 | 1 | 0.29 MB |
+| 5 | 92 | 9 | 1 | 1 | 0.27 MB |
+| 5 | 92 | 10 | 1 | 1 | 0.13 MB |
+| 5 | 94 | 11 | 1 | 1 | 0.02 MB |
+| 6 | 184 | 9 | 1 | 3 | 1 MB |
+| 6 | 184 | 10 | 1 | 10 | 11 MB |
+| 6 | 184 | 11 | 33 | 592 | 795 MB |
+| 6 | 184 | 12 | 1 | 4 | 3 MB |
+| 6 | 186 | 10 | 1 | 1 | 0.21 MB |
+| 6 | 186 | 11 | 11 | 39 | 28 MB |
+| 6 | 186 | 12 | 1 | 2 | 1 MB |
+| 6 | 188 | 11 | 1 | 2 | 1 MB |
+| 6 | 188 | 12 | 1 | 1 | 0.28 MB |
+| 6 | 190 | 13 | 1 | 1 | 0.03 MB |
+| | | | **232** | 1,738 | 2.05 GB |
 
-Cases for 88 vertices and girth 9: P4: the cycle has dist(c₀, y₄) ≤ 4. A4: no labelled 9-cycle has that, and this one has dist(y₀, y₄) ≤ 4.
-P3: no labelled 9-cycle has either, and this one has dist(y₀, y₃) ≤ 4. none: no labelled 9-cycle has any of the three.
+At diameter 5 the rows for 88 to 94 vertices give `N(3,5) ≤ 86`; the rows for 86 vertices give the step to `≤ 84`.
+
+## Check it yourself
+
+Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, `python3` (standard library only), @@DISK@@ of free disk
+space and 8 GB of memory. No SAT solver is needed.
+
+```sh
+git clone <this repository> cubic && cd cubic
+./build.sh                  # every declaration through the kernel once
+./build.sh --replay         # and every module replayed by leanchecker (the stronger check)
+```
+
+`build.sh` fetches the Mathlib build cache, checks the shape of the generated files (`tools/audit.py`), builds with `tools/build.py` and
+ends by printing the statements and their axioms (`Check.lean`), after making sure that every `.lean` file of the repository was built.
+It can be interrupted and run again; `--jobs N` sets the number of Lean processes (about 1 GB each).
+
+Compiled, the proof is far larger than its sources: about 65 GB if everything is kept, which is what `lake build` does. So
+`tools/build.py` calls `lean` itself, in dependency order, and deletes the compiled files of a refutation once nothing loads them any
+more; `--keep` keeps everything.
+
+Measured (@@HOST@@): @@MEASURED@@
+
+**Smaller checks.** One case can be checked on its own, for example
+
+```sh
+python3 tools/build.py --replay LeapsInBounds.Proofs.Refutations.N94_G11.Main
+```
+
+and a small theorem with [Comparator](https://github.com/leanprover/comparator) (`lake comparator`, part of Lake since Lean 4.36, needs
+[bubblewrap](https://github.com/containers/bubblewrap)): `lake comparator --config=comparator-small.json` checks `N(3,5) ≤ 90` in a
+sandbox.
+
+## What was run, and what was not
+
+Run by the authors (@@HOST@@):
+* a clean build from the committed files of every one of the 2,299 `.lean` files;
+* a replay of every one of these modules by `leanchecker`, which comes with Lean: it reads a compiled module and replays its
+  declarations through the kernel on top of what the module imports, without running code of this project;
+* `Check.lean`: the two statements, their match with the registry's statements by `Iff.rfl`, and the axioms;
+* `lake comparator` on two small theorems only: `N(3,5) ≤ 90` (2.4 minutes, 0.5 GB of memory besides mapped library files) and, on an
+  earlier state of the proof, `N(3,5) ≤ 86` with its five large refutations as hypotheses (5.4 million propagation steps; 9.4 minutes,
+  1.7 GB).
+
+Not run:
+* **`lake comparator` on the two main theorems** (`comparator.json`). It exports the whole proof, about 500 million propagation steps,
+  into one process. A straight line through the two measurements above gives more than 100 GB of memory (a guess, not a measurement).
+* **The registry's `scripts/check_lean.lean`** on the main theorems. It loads every proof module at once, proofs included (about 45 GB of
+  compiled files), and replays them in one kernel environment; we expect tens of GB of memory.
+
+On a machine with enough memory, `./build.sh --keep` followed by `lake comparator` (also with `--paranoid`, which runs the other checkers
+that come with the toolchain) is the check to run.
 
 ## What has to be trusted
 
 Lean's kernel, the three axioms, the Mathlib definitions that `Challenge.lean` mentions, and your reading of `Challenge.lean`. Not the
-SAT solver, and not the programs that wrote the files of the refutations: if any of them were wrong, the build would fail. The commands
-`sat_problem`, `sat_family`, `sat_rup` and `sat_end` do run code at build time; `lake comparator` replays the result through the kernel
-without running it.
+SAT solver, and not the programs that wrote the files of the refutations. With `--replay` you also need not trust that the commands of
+`SatKernel.lean` and `SatKernelRup.lean` go through the kernel; without it, read those two files (the generated files contain nothing
+but data for them, which `tools/audit.py` checks).
+
+A search for the word `sorry` finds it once, in `Refutations/N184_G11_y32/Part9.lean`: five letters inside a string of proof data.
 
 ## Layout
 
 | path | content |
 | --- | --- |
-| `Challenge.lean`, `Solution.lean`, `Check.lean`, `comparator.json` | statement, proof of it, checks |
-| `LeapsInBounds/Proofs/Bound86.lean` | the theorem: general theorem + refutations |
-| `LeapsInBounds/Proofs/CubicRegion*.lean` | the general theorem: from a graph to the clauses, case splits, the bounds 90, 88, 86 from refutations |
+| `Challenge.lean`, `Solution.lean`, `Check.lean`, `comparator.json` | statements, their proofs, checks |
+| `ChallengeSmall.lean`, `SolutionSmall.lean`, `comparator-small.json` | the small Comparator check (`≤ 90`) |
+| `LeapsInBounds/Proofs/Bound84.lean`, `CubicRegDUpper182.lean` | the two theorems, from the general theory and the refutations |
+| `LeapsInBounds/Proofs/CubicRegion*.lean`, `CubicRegD*.lean` | from graphs to clauses, case splits (diameter 5, diameter 6: two parallel developments) |
+| `LeapsInBounds/Proofs/CubicCases_*.lean` | the case lists for each order and girth |
 | `LeapsInBounds/Proofs/SatKernel.lean`, `SatKernelRup.lean` | refutations as proof terms |
-| `LeapsInBounds/Proofs/Refutations/<case>/` | one folder per case, 13 in all: `Part0.lean`, ... (the refutation, in order), `Refutation.lean` (imports the last part); the smaller cases also `Base.lean` (the clause set) and `Main.lean` |
-| `tools/` | how the refutation files were written from solver output, for reference (`regenerate.py`); not needed to check the proof |
-| `docs/ENCODING.md` | the clause families, with the reason each one is true |
+| `LeapsInBounds/Proofs/Refutations/<case>/` | one folder per case `N<vertices>_G<girth>[_<split>]`: `Base.lean` (the clause set), `Part0.lean`, ... (the refutation), `Main.lean` (the statement used by the case lists) |
+| `tools/` | `build.py`, `audit.py`, and for reference the programs that wrote the refutation files |
+| `docs/ENCODING.md` | the clause families, with the reason each one is true (written for diameter 5) |
 
-Copied unchanged from the Leaps in Bounds registry (commit `2671a42`, MIT licence): `Statements/DegreeDiameter.lean` (the statement) and
+Copied unchanged from the Leaps in Bounds registry (commit `2671a42`, MIT licence): `Statements/DegreeDiameter.lean` and
 `Proofs/DegreeDiameterMoore.lean`, `DegreeDiameterCubicReduce.lean`, `CubicLayers.lean`, `CubicWalks.lean`, `CubicCycles.lean`.
-
-A sharper bound would be added the same way: new folders in `Refutations/`, a file putting the case lists together as in
-`CubicRegionEightySix.lean`, and a `Bound<n>.lean`.
 
 ## Credits
 
-The proof was found, written and checked by Claude AI agents (Claude Code), directed by
+The proofs were found, written and checked by Claude AI agents (Claude Code), directed by
 [calderaprime](https://github.com/calderaprime). The refutations were found with [CaDiCaL](https://github.com/arminbiere/cadical) and
-trimmed with [lrat-trim](https://github.com/arminbiere/lrat-trim) (Armin Biere and co-authors). It is built on
-[Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4).
+trimmed with [lrat-trim](https://github.com/arminbiere/lrat-trim) (Armin Biere and co-authors). Built on
+[Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4). MIT licence.

@@ -206,8 +206,9 @@ def main():
                     if ready and (not running or avail >= min_mem):
                         break
                     lock.wait(3)
-                # finish what is started (its files can then be deleted), then the longest chain first
-                m = max(ready, key=lambda x: (started[x], height[x]))
+                # the general theory first (every refutation needs it to be finished off), then what is started (its
+                # files can then be deleted), then the longest chain
+                m = max(ready, key=lambda x: ('.Refutations.' not in x, started[x], height[x]))
                 ready.remove(m)
                 running.add(m)
             try:
