@@ -172,7 +172,7 @@ def main():
         cmd = [bindir + 'lean', '-o', base(m) + '.olean', '-i', base(m) + '.ilean']
         setup = None
         pruned = [x for x in g.load[m] if PART.search(x)]
-        if pruned and not a.replay and not a.keep:
+        if pruned and not a.keep:  # compiling needs only the public files of the parts; leanchecker reads the private ones
             arts = {x: [[base(x) + '.olean'], [base(x) + e for e in ('.ir.sig', '.ir') if os.path.exists(base(x) + e)]] for x in pruned}
             setup = base(m) + '.setup.json'
             with open(setup, 'w') as f:
