@@ -62,7 +62,7 @@ def small(data, case, out, mod, tmp):
             text = f.read()
         text = text.replace(f'public import {P}CubicReg_{name}\n', f'public import {mod}.Base\n')
         for k in range(parts):
-            text = text.replace(f'public import {P}CubicReg_{name}_{k}\n', f'public import {mod}.' + ('Refutation\n' if dst == 'Main' else f'Part{k}\n'))
+            text = text.replace(f'import {P}CubicReg_{name}_{k}\n', f'import {mod}.' + ('Refutation\n' if dst == 'Main' else f'Part{k}\n'))
         write(os.path.join(out, dst + '.lean'), text)
 
     move(f'CubicReg_{name}.lean', 'Base')

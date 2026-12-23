@@ -1,5 +1,7 @@
-import Solution
-import LeapsInBounds.Statements.DegreeDiameter
+module
+
+public import Solution
+public import LeapsInBounds.Statements.DegreeDiameter
 
 /-! Run with `lake env lean Check.lean` after `build.sh`. -/
 

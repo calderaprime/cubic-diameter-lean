@@ -1,11 +1,11 @@
 module
 
 public import LeapsInBounds.Proofs.CubicRegionEightySix
-public import LeapsInBounds.Proofs.Refutations.N88_G8.Refutation
-public import LeapsInBounds.Proofs.Refutations.N88_G9_P4.Refutation
-public import LeapsInBounds.Proofs.Refutations.N88_G9_A4.Refutation
-public import LeapsInBounds.Proofs.Refutations.N88_G9_P3.Refutation
-public import LeapsInBounds.Proofs.Refutations.N88_G9_None.Refutation
+import LeapsInBounds.Proofs.Refutations.N88_G8.Refutation
+import LeapsInBounds.Proofs.Refutations.N88_G9_P4.Refutation
+import LeapsInBounds.Proofs.Refutations.N88_G9_A4.Refutation
+import LeapsInBounds.Proofs.Refutations.N88_G9_P3.Refutation
+import LeapsInBounds.Proofs.Refutations.N88_G9_None.Refutation
 
 /-!
 # `N(3, 5) ≤ 86`

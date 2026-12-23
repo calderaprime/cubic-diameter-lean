@@ -18,14 +18,14 @@ their answers are not trusted: every step of every refutation is a theorem that 
 
 | bound | source |
 | --- | --- |
-| `N(3,5) ≥ 70` | von Conta (1983); found again by computer searches |
-| `N(3,5) ≤ 94` | the Moore bound (Hoffman and Singleton 1960) |
+| `N(3,5) ≥ 70` | von Conta (1983) |
+| `N(3,5) ≤ 94` | the Moore bound |
 | `≤ 92` | Bannai and Ito (1981) |
 | `≤ 90` | Jørgensen (1992) |
 | `≤ 88` | Miller and Pineda-Villavicencio (2009) |
 | `≤ 86` | this proof |
 
-As far as we know (the registry's table of literature bounds, and the survey of Miller and Širáň) 88 was the best upper bound.
+To our knowledge 88 was the best published upper bound (from the table of literature bounds of the Leaps in Bounds registry).
 The proof here does not use the theorems of 1992 or 2009; it starts from the Moore bound.
 
 ## Check it yourself
