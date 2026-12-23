@@ -7,8 +7,9 @@
 dependency order, and deletes the compiled parts of a refutation as soon as nothing more needs them:
 * a part's `.olean.private` (its proofs, the bulk) right after it is compiled: later modules are compiled with a `--setup`
   file that lists only the public `.olean`, which is all that the statements of a part need;
-* with --replay: every module is also replayed through the kernel by `leanchecker` (which reads the private files of the
-  imports), and a refutation's files are deleted when all modules that load it are built and replayed;
+* with --replay: every module is also replayed through the kernel, by `leanchecker` (which reads the private files of
+  the imports) or, for the few modules above the refutations, by tools/replay.lean; a refutation's files are deleted
+  when all modules that load it are built and replayed;
 * --keep: delete nothing (for `lake comparator`, `leanchecker` later, or an editor).
 Safe to interrupt and run again: finished modules are remembered (by the hash of their sources).
 
@@ -64,7 +65,7 @@ def repository_modules():
     files = r.stdout.split() if r.returncode == 0 and r.stdout else [
         os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT) for f in fs
         if f.endswith('.lean') and '.lake' not in d]
-    return [f[:-5].replace(os.sep, '.').replace('/', '.') for f in files]
+    return [f[:-5].replace(os.sep, '.').replace('/', '.') for f in files if not f.replace(os.sep, '/').startswith('tools/')]
 
 
 class Graph:
@@ -103,6 +104,11 @@ class Graph:
         for m in order:
             for x in s.load[m]:
                 s.users[x].add(m)
+        # modules above the refutations: not one of them, but they import a part somewhere down (also privately)
+        has = {}
+        for m in order:
+            has[m] = bool(PART.search(m)) or any(has[x] for x in s.deps[m])
+        s.above = {m for m in order if has[m] and '.Refutations.' not in m}
         s.key = {}
         for m in order:
             h = hashlib.sha256()
@@ -160,7 +166,8 @@ def main():
     lock = threading.Condition()
     running, failed = set(), []
     stats = {'built': 0, 'mem': 10 ** 9, 'disk': 10 ** 9}
-    print(f'[{now()}] {total} modules, {len(done)} done, jobs {a.jobs}, replay {a.replay}', flush=True)
+    print(f'[{now()}] {total} modules, {len(done)} done, jobs {a.jobs}, replay {a.replay}'
+          + (f' (leanchecker: {total - len(g.above)}, tools/replay.lean: {len(g.above)})' if a.replay else ''), flush=True)
 
     def lean(cmd, m):
         p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
@@ -184,7 +191,9 @@ def main():
             if setup:
                 os.remove(setup)
         if a.replay:
-            lean([bindir + 'leanchecker', m], m)
+            # leanchecker loads every private import all the way down, which above the refutations means all of them
+            # at once (some 65 GB): those few modules are replayed by tools/replay.lean, the same kernel replay
+            lean([bindir + 'lean', '--run', 'tools/replay.lean', m] if m in g.above else [bindir + 'leanchecker', m], m)
         elif PART.search(m) and not a.keep:
             remove(m, ['.olean.private', '.olean.server', '.ilean'])
 

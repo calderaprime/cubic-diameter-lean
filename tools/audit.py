@@ -42,6 +42,7 @@ IMPORT = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)\s*
 def complete():
     """every import of this repository has its file, and every .lean file is reached from the two solutions and Check.lean"""
     have = {os.path.relpath(f, ROOT)[:-5].replace(os.sep, '.') for f in glob.glob(os.path.join(ROOT, '**', '*.lean'), recursive=True)}
+    have = {m for m in have if not m.startswith('tools.')}
     seen, stack = set(), ['Solution', 'SolutionSmall', 'Check', 'Challenge', 'ChallengeSmall']
     while stack:
         m = stack.pop()
