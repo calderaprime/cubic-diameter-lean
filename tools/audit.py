@@ -9,7 +9,8 @@ are compiled) then knows what every file under LeapsInBounds/Proofs/Refutations/
   cannot leave the string), in the last part followed by one `sat_end`;
 * Base.lean, Main.lean, Refutation.lean: imports, comments, `def Inp_..` (the clause set), `sat_problem`, `sat_family`,
   `theorem ref_.. := no_..` and `set_option maxRecDepth`, with no tactic and no other command.
-Exit status 0: all files have these shapes.
+It also checks that no import is missing its file and that every .lean file is used by a theorem.
+Exit status 0: all is as said.
 """
 import glob
 import os
@@ -35,7 +36,30 @@ FORBIDDEN = re.compile(r'\b(?:by|run_tac|run_cmd|run_elab|macro|macro_rules|elab
                        r'implemented_by|extern|export|axiom|opaque|unsafe|instance|attribute|open|deriving)\b|#|debug\.|`')
 
 
+IMPORT = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)\s*$', re.M)
+
+
+def complete():
+    """every import of this repository has its file, and every .lean file is reached from the two solutions and Check.lean"""
+    have = {os.path.relpath(f, ROOT)[:-5].replace(os.sep, '.') for f in glob.glob(os.path.join(ROOT, '**', '*.lean'), recursive=True)}
+    seen, stack = set(), ['Solution', 'SolutionSmall', 'Check', 'Challenge', 'ChallengeSmall']
+    while stack:
+        m = stack.pop()
+        if m in seen:
+            continue
+        seen.add(m)
+        if m not in have:
+            sys.exit(f'missing file: {m}')
+        with open(os.path.join(ROOT, *m.split('.')) + '.lean', encoding='utf-8') as h:
+            stack += [x for x in IMPORT.findall(h.read(300000)) if x.startswith('LeapsInBounds.') or x in have]
+    if have - seen:
+        sys.exit(f'{len(have - seen)} files are not used by any theorem: {sorted(have - seen)[:10]}')
+    cases = {m.split('.')[3] for m in have if '.Refutations.' in m}
+    print(f'{len(have)} .lean files, all reached from the theorems; {len(cases)} refutations')
+
+
 def main():
+    complete()
     bad, parts, others = [], 0, 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'LeapsInBounds', 'Proofs', 'Refutations', '**', '*'), recursive=True)):
         if os.path.isdir(f):

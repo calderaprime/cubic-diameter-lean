@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build (and optionally replay) the whole proof with little disk and bounded memory.
 
-  python3 tools/build.py [--jobs N] [--replay] [--keep] [TARGET ...]        (default targets: Solution Challenge Check)
+  python3 tools/build.py [--jobs N] [--replay] [--keep] [TARGET ...]        (default targets: all of the repository)
 
 `lake build` also works, but keeps every compiled file: about 70 GB. This builder calls `lean` itself, one module per job, in
 dependency order, and deletes the compiled parts of a refutation as soon as nothing more needs them:
@@ -29,6 +29,8 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '.lake', 'build', 'lib', 'lean')
+TARGETS = ['Solution', 'Challenge', 'Check', 'SolutionSmall', 'ChallengeSmall']
+AXIOMS = [f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]" for t in ('n35_le_84', 'n36_le_182')]
 IMPORT = re.compile(r'^(public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.«»]+)\s*$', re.M)
 PART = re.compile(r'\.Refutations\.\w+\.Part\d+$')
 EXTS = ['.olean', '.olean.private', '.olean.server', '.ir', '.ir.sig', '.ilean']
@@ -56,6 +58,15 @@ def mem_mb():
     return 10 ** 9
 
 
+def repository_modules():
+    """every .lean file of the repository (as committed, if this is a git clone)"""
+    r = subprocess.run(['git', 'ls-files', '*.lean'], cwd=ROOT, capture_output=True, text=True)
+    files = r.stdout.split() if r.returncode == 0 and r.stdout else [
+        os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT) for f in fs
+        if f.endswith('.lean') and '.lake' not in d]
+    return [f[:-5].replace(os.sep, '.').replace('/', '.') for f in files]
+
+
 class Graph:
     def __init__(s, targets):
         s.pub, s.priv, order, seen = {}, {}, [], set()
@@ -70,7 +81,10 @@ class Graph:
             seen.add(m)
             with open(src(m), encoding='utf-8') as f:
                 head = f.read(300000)
-            imps = [(bool(p), x) for p, x in IMPORT.findall(head) if os.path.exists(src(x))]
+            imps = [(bool(p), x) for p, x in IMPORT.findall(head) if x.startswith('LeapsInBounds.') or os.path.exists(src(x))]
+            for _, x in imps:
+                if not os.path.exists(src(x)):
+                    sys.exit(f'{m} imports {x}, which is not in this repository')
             s.pub[m] = [x for p, x in imps if p]
             s.priv[m] = [x for p, x in imps if not p]
             stack.append((m, True))
@@ -109,7 +123,7 @@ def remove(m, exts):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('targets', nargs='*', default=['Solution', 'Challenge', 'Check'])
+    ap.add_argument('targets', nargs='*', default=TARGETS)
     ap.add_argument('--jobs', type=int, default=max(1, min(8, (mem_mb() - 1000) // 1200)))
     ap.add_argument('--replay', action='store_true')
     ap.add_argument('--keep', action='store_true')
@@ -152,8 +166,6 @@ def main():
         p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
         if p.returncode:
             raise RuntimeError(f'{os.path.basename(cmd[0])} {m} exit {p.returncode}\n' + (p.stdout + p.stderr)[-3000:])
-        if m == 'Check':
-            print(p.stdout.strip(), flush=True)
 
     def build(m):
         os.makedirs(os.path.dirname(base(m)), exist_ok=True)
@@ -235,6 +247,17 @@ def main():
         t.join()
     if failed or len(done) != total:
         sys.exit(f'[{now()}] stopped with {len(done)}/{total} modules built: ' + '\n'.join(failed))
+    if a.targets == TARGETS:
+        missing = sorted(set(repository_modules()) - done)
+        if missing:
+            sys.exit(f'{len(missing)} modules of the repository were not built: {missing[:10]}')
+        out = os.path.join(ROOT, '.lake', 'build', 'check.olean')
+        p = subprocess.run([bindir + 'lean', '-o', base('Check') + '.olean', 'Check.lean'], cwd=ROOT, env=env, capture_output=True, text=True)
+        print(p.stdout.strip(), flush=True)
+        lines = p.stdout.split('\n')
+        if p.returncode or not all(x in lines for x in AXIOMS):
+            sys.exit('Check.lean did not print the expected axiom lines')
+        print(f'[{now()}] complete: {total} modules = every .lean file of the repository; both theorems use only the three standard axioms')
     print(f'[{now()}] all {total} modules built{" and replayed" if a.replay else ""} in {time.time() - t0:.0f} s (this run)', flush=True)
 
 
