@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["n35_le_86"],
+  "theorem_names": ["n35_le_84", "n36_le_182"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
