@@ -9,7 +9,8 @@ dependency order, and deletes the compiled parts of a refutation as soon as noth
   file that lists only the public `.olean`, which is all that the statements of a part need;
 * with --replay: every module is also replayed through the kernel, by `leanchecker` (which reads the private files of
   the imports) or, for the few modules above the refutations, by tools/replay.lean; a refutation's files are deleted
-  when all modules that load it are built and replayed;
+  when all modules that load it are built and replayed; before a module above the refutations is replayed, the public
+  statements of everything it loads are compared with the replayed declarations (tools/compare.lean);
 * --keep: delete nothing (for `lake comparator`, `leanchecker` later, or an editor).
 Safe to interrupt and run again: finished modules are remembered (by the hash of their sources).
 
@@ -25,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -151,17 +153,6 @@ def main():
             m, k = line.split()
             if g.key.get(m) == k:
                 done.add(m)
-    # height: length of the longest chain of modules that waits for m
-    height = {}
-    for m in reversed(g.order):
-        height[m] = 1 + max((height[u] for u in g.users[m]), default=0)
-    waiting = {m: sum(x not in done for x in g.deps[m]) for m in g.order if m not in done}
-    rdeps = {m: [] for m in g.order}
-    for m in g.order:
-        for x in g.deps[m]:
-            rdeps[x].append(m)
-    ready = [m for m in waiting if waiting[m] == 0]
-    started = {m: any(PART.search(x) for x in g.load[m]) for m in g.order}
     total, t0 = len(g.order), time.time()
     lock = threading.Condition()
     running, failed = set(), []
@@ -173,7 +164,60 @@ def main():
         p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
         if p.returncode:
             raise RuntimeError(f'{os.path.basename(cmd[0])} {m} exit {p.returncode}\n' + (p.stdout + p.stderr)[-3000:])
+        return p.stdout
 
+    # The modules above the refutations are replayed on top of the public statements of the modules they load, so each
+    # of those is compared with what was replayed (its private declarations), before anything can be deleted.
+    loaded = set()
+    for m in g.above:
+        loaded |= g.load[m] | {m}
+    compared_file = os.path.join(ROOT, '.lake', 'build', 'compared.txt')
+    compared = set()
+    if os.path.exists(compared_file):
+        for line in open(compared_file):
+            m, k = line.split()
+            if g.key.get(m) == k:
+                compared.add(m)
+
+    if a.replay:
+        done -= {m for m in done & g.above if not (g.load[m] | {m}) <= compared}
+        for m in sorted(done & loaded - compared):  # rebuild what can no longer be compared
+            if not os.path.exists(base(m) + '.olean.private'):
+                stack = [m]
+                while stack:
+                    x = stack.pop()
+                    done.discard(x)
+                    stack += [y for y in g.deps[x] if y in done and not os.path.exists(base(y) + '.olean')]
+
+    def compare(mods, why):
+        if not mods:
+            return
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+            f.write('\n'.join(mods) + '\n')
+        try:
+            out = lean([bindir + 'lean', '--run', 'tools/compare.lean', '@' + f.name], why)
+        finally:
+            os.remove(f.name)
+        last = out.strip().split('\n')[-1]
+        if not last.startswith(f'compared {len(mods)} modules, 0 failures'):
+            raise RuntimeError(f'compare {why}: unexpected result: {out[-3000:]}')
+        print(f'[{now()}] {why}: {last}', flush=True)
+        with lock:
+            compared.update(mods)
+            with open(compared_file, 'a') as f:
+                f.writelines(f'{m} {g.key[m]}\n' for m in mods)
+
+    # height: length of the longest chain of modules that waits for m
+    height = {}
+    for m in reversed(g.order):
+        height[m] = 1 + max((height[u] for u in g.users[m]), default=0)
+    waiting = {m: sum(x not in done for x in g.deps[m]) for m in g.order if m not in done}
+    rdeps = {m: [] for m in g.order}
+    for m in g.order:
+        for x in g.deps[m]:
+            rdeps[x].append(m)
+    ready = [m for m in waiting if waiting[m] == 0]
+    started = {m: any(PART.search(x) for x in g.load[m]) for m in g.order}
     def build(m):
         os.makedirs(os.path.dirname(base(m)), exist_ok=True)
         cmd = [bindir + 'lean', '-o', base(m) + '.olean', '-i', base(m) + '.ilean']
@@ -191,6 +235,8 @@ def main():
             if setup:
                 os.remove(setup)
         if a.replay:
+            if m in g.above:
+                compare(sorted((g.load[m] | {m}) - compared), m.split('.')[-1])
             # leanchecker loads every private import all the way down, which above the refutations means all of them
             # at once (some 65 GB): those few modules are replayed by tools/replay.lean, the same kernel replay
             lean([bindir + 'lean', '--run', 'tools/replay.lean', m] if m in g.above else [bindir + 'leanchecker', m], m)
@@ -257,12 +303,18 @@ def main():
         t.join()
     if failed or len(done) != total:
         sys.exit(f'[{now()}] stopped with {len(done)}/{total} modules built: ' + '\n'.join(failed))
+    if a.replay:
+        compare(sorted(loaded - compared), 'the rest')
+        if not loaded <= compared:
+            sys.exit(f'only {len(loaded & compared)} of {len(loaded)} modules were compared')
+        print(f'[{now()}] replayed by leanchecker: {total - len(g.above)} modules, by tools/replay.lean: {len(g.above)}; public statements '
+              f'compared with the replayed declarations: {len(loaded & compared)} of {len(loaded)} modules under the latter', flush=True)
     if a.targets == TARGETS:
         missing = sorted(set(repository_modules()) - done)
         if missing:
             sys.exit(f'{len(missing)} modules of the repository were not built: {missing[:10]}')
         out = os.path.join(ROOT, '.lake', 'build', 'check.olean')
-        p = subprocess.run([bindir + 'lean', '-o', base('Check') + '.olean', 'Check.lean'], cwd=ROOT, env=env, capture_output=True, text=True)
+        p = subprocess.run([bindir + 'lean', '-o', os.path.join(ROOT, '.lake', 'build', 'check.olean'), 'Check.lean'], cwd=ROOT, env=env, capture_output=True, text=True)
         print(p.stdout.strip(), flush=True)
         lines = p.stdout.split('\n')
         if p.returncode or not all(x in lines for x in AXIOMS):
