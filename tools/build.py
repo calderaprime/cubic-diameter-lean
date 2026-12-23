@@ -179,15 +179,31 @@ def main():
             if g.key.get(m) == k:
                 compared.add(m)
 
-    if a.replay:
+    if a.replay:  # a module above the refutations counts as replayed only with the comparison
         done -= {m for m in done & g.above if not (g.load[m] | {m}) <= compared}
-        for m in sorted(done & loaded - compared):  # rebuild what can no longer be compared
-            if not os.path.exists(base(m) + '.olean.private'):
-                stack = [m]
-                while stack:
-                    x = stack.pop()
-                    done.discard(x)
-                    stack += [y for y in g.deps[x] if y in done and not os.path.exists(base(y) + '.olean')]
+    # What a module still to be built will read must be there (a run for part of the modules may have deleted it):
+    # leanchecker reads the private files of everything below, compiling and replay.lean the public files of the load.
+    full = {}
+    for m in g.order:
+        full[m] = frozenset(g.deps[m]).union(*(full[x] for x in g.deps[m]))
+
+    def gone(x, ext):
+        return x in done and not os.path.exists(base(x) + ext)
+    changed = True
+    while changed:
+        changed = False
+        for m in reversed(g.order):
+            if m in done:
+                continue
+            if a.replay and m not in g.above:
+                lost = [x for x in full[m] if gone(x, '.olean.private')]
+            else:
+                lost = [x for x in g.load[m] if gone(x, '.olean')]
+                if a.replay:
+                    lost += [x for x in g.load[m] - compared if gone(x, '.olean.private')]
+            if lost:
+                done.difference_update(lost)
+                changed = True
 
     def compare(mods, why):
         if not mods:

@@ -101,9 +101,9 @@ Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`,
 space and 8 GB of memory. No SAT solver is needed.
 
 ```sh
-git clone <this repository> cubic && cd cubic
+git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean   # placeholder address
 ./build.sh                  # every declaration through the kernel once
-./build.sh --replay         # and every module replayed by leanchecker (the stronger check)
+./build.sh --replay         # and every module replayed through the kernel once more (the stronger check)
 ```
 
 `build.sh` fetches the Mathlib build cache, checks the shape of the generated files (`tools/audit.py`), builds with `tools/build.py` and
@@ -130,8 +130,12 @@ sandbox.
 
 Run by the authors (@@HOST@@):
 * a clean build from the committed files of every one of the 2,299 `.lean` files;
-* a replay of every one of these modules by `leanchecker`, which comes with Lean: it reads a compiled module and replays its
-  declarations through the kernel on top of what the module imports, without running code of this project;
+* a replay of every one of these modules through the kernel, without running code of this project: by `leanchecker`, which
+  comes with Lean (it reads a compiled module and replays its declarations on top of what the module imports), except for the 21
+  modules above the refutations (case lists, bounds, the two theorems). There `leanchecker` would load every refutation at
+  once, because it follows private imports all the way down, so `tools/replay.lean` (30 lines) does the same kernel replay
+  (`Lean.Environment.replay`) on top of what Lean loads to compile the module. Both rejected a module with a deliberately
+  wrong proof that had been added with the kernel check switched off;
 * `Check.lean`: the two statements, their match with the registry's statements by `Iff.rfl`, and the axioms;
 * `lake comparator` on two small theorems only: `N(3,5) ≤ 90` (2.4 minutes, 0.5 GB of memory besides mapped library files) and, on an
   earlier state of the proof, `N(3,5) ≤ 86` with its five large refutations as hypotheses (5.4 million propagation steps; 9.4 minutes,
@@ -166,7 +170,7 @@ A search for the word `sorry` finds it once, in `Refutations/N184_G11_y32/Part9.
 | `LeapsInBounds/Proofs/CubicCases_*.lean` | the case lists for each order and girth |
 | `LeapsInBounds/Proofs/SatKernel.lean`, `SatKernelRup.lean` | refutations as proof terms |
 | `LeapsInBounds/Proofs/Refutations/<case>/` | one folder per case `N<vertices>_G<girth>[_<split>]`: `Base.lean` (the clause set), `Part0.lean`, ... (the refutation), `Main.lean` (the statement used by the case lists) |
-| `tools/` | `build.py`, `audit.py`, and for reference the programs that wrote the refutation files |
+| `tools/` | `build.py`, `audit.py`, `replay.lean`, and for reference the programs that wrote the refutation files |
 | `docs/ENCODING.md` | the clause families, with the reason each one is true (written for diameter 5) |
 
 Copied unchanged from the Leaps in Bounds registry (commit `2671a42`, MIT licence): `Statements/DegreeDiameter.lean` and
