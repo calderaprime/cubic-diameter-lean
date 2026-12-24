@@ -139,8 +139,9 @@ Run by the authors (machine as above):
   would load every refutation at once, because it follows private imports all the way down;
 * those 21 modules were replayed by `tools/replay.lean` (the same `Lean.Environment.replay`) against the public statements of
   the modules below them, which is what Lean loads to compile them. A public file holds statements without proofs, so
-  `tools/compare.lean` compared every declaration of the 375 modules these load with the declaration `leanchecker` checked in the private
-  file (same type and universe parameters; equal contents where both files have them). No difference. Each of the three tools
+  `tools/compare.lean` compared every public declaration of the 375 modules involved (those 21 and what they load) with the one
+  of the same name in the private file, which is the one that was replayed (same type and universe parameters; equal contents
+  where both files have them). No difference. Each of the three tools
   rejected a deliberately wrong module of the kind it is there to catch;
 * `Check.lean`: the two statements, their match with the registry's statements by `Iff.rfl`, and the axioms;
 * `lake comparator` on two small theorems only: `N(3,5) ≤ 90` from this repository (67 seconds, 1.3 GB of memory besides mapped
@@ -150,7 +151,7 @@ Run by the authors (machine as above):
 Not run:
 * **`lake comparator` on the two main theorems** (`comparator.json`). It exports the whole proof, about 500 million propagation steps,
   into one process. A straight line through the two measurements above gives more than 100 GB of memory (a guess, not a measurement).
-* **The registry's `scripts/check_lean.lean`** on the main theorems. It loads every proof module at once, proofs included (about 45 GB of
+* **The registry's `scripts/check_lean.lean`** on the main theorems. It loads every proof module at once, proofs included (about 65 GB of
   compiled files), and replays them in one kernel environment; we expect tens of GB of memory.
 
 On a machine with enough memory, `./build.sh --keep` followed by `lake comparator` (also with `--paranoid`, which runs the other checkers
