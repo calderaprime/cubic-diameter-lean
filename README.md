@@ -97,7 +97,7 @@ At diameter 5 the rows for 88 to 94 vertices give `N(3,5) ≤ 86`; the rows for 
 
 ## Check it yourself
 
-Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, `python3` (standard library only), @@DISK@@ of free disk
+Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, `python3` (standard library only), about 25 GB of free disk
 space and 8 GB of memory. No SAT solver is needed.
 
 ```sh
@@ -114,7 +114,10 @@ Compiled, the proof is far larger than its sources: about 65 GB if everything is
 `tools/build.py` calls `lean` itself, in dependency order, and deletes the compiled files of a refutation once nothing loads them any
 more; `--keep` keeps everything.
 
-Measured (@@HOST@@): @@MEASURED@@
+Measured (16 threads and 8 GB of memory given to Linux under Windows, Ubuntu 24.04, Lean 4.36.0; 6 jobs, `--replay`): about 4 hours
+of wall time, over several resumed runs. The largest single process used 4.5 GB besides mapped library files (the refutation parts
+take about 1 GB each); at least 2.8 GB stayed available in the last run. The build folder peaked at about 12 GB (sampled) and is
+about 90 MB when done. Sources: 2.1 GB (git: 1.1 GB); Mathlib with its cache: about 7 GB. Without `--replay` it has not been timed.
 
 **Smaller checks.** One case can be checked on its own, for example
 
@@ -123,12 +126,12 @@ python3 tools/build.py --replay LeapsInBounds.Proofs.Refutations.N94_G11.Main
 ```
 
 and a small theorem with [Comparator](https://github.com/leanprover/comparator) (`lake comparator`, part of Lake since Lean 4.36, needs
-[bubblewrap](https://github.com/containers/bubblewrap)): `lake comparator --config=comparator-small.json` checks `N(3,5) ≤ 90` in a
-sandbox.
+[bubblewrap](https://github.com/containers/bubblewrap)): `lake exe cache get && lake comparator --config=comparator-small.json` checks
+`N(3,5) ≤ 90` in a sandbox.
 
 ## What was run, and what was not
 
-Run by the authors (@@HOST@@):
+Run by the authors (machine as above):
 * a clean build from the committed files of every one of the 2,299 `.lean` files;
 * a second pass of every one of these modules through the kernel, without running code of this project. 2,278 modules were
   replayed by `leanchecker`, which comes with Lean: it reads a compiled module and replays its declarations on top of what the
@@ -136,13 +139,13 @@ Run by the authors (@@HOST@@):
   would load every refutation at once, because it follows private imports all the way down;
 * those 21 modules were replayed by `tools/replay.lean` (the same `Lean.Environment.replay`) against the public statements of
   the modules below them, which is what Lean loads to compile them. A public file holds statements without proofs, so
-  `tools/compare.lean` compared every statement these modules load with the declaration `leanchecker` checked in the private
-  file (same type and universe parameters; equal contents where both files have them). Each of the three tools rejected a
-  deliberately wrong module of the kind it is there to catch;
+  `tools/compare.lean` compared every declaration of the 375 modules these load with the declaration `leanchecker` checked in the private
+  file (same type and universe parameters; equal contents where both files have them). No difference. Each of the three tools
+  rejected a deliberately wrong module of the kind it is there to catch;
 * `Check.lean`: the two statements, their match with the registry's statements by `Iff.rfl`, and the axioms;
-* `lake comparator` on two small theorems only: `N(3,5) ≤ 90` (2.4 minutes, 0.5 GB of memory besides mapped library files) and, on an
-  earlier state of the proof, `N(3,5) ≤ 86` with its five large refutations as hypotheses (5.4 million propagation steps; 9.4 minutes,
-  1.7 GB).
+* `lake comparator` on two small theorems only: `N(3,5) ≤ 90` from this repository (67 seconds, 1.3 GB of memory besides mapped
+  library files) and, on an earlier state of the proof, `N(3,5) ≤ 86` with its five large refutations as hypotheses (5.4 million
+  propagation steps; 9.4 minutes, 1.7 GB).
 
 Not run:
 * **`lake comparator` on the two main theorems** (`comparator.json`). It exports the whole proof, about 500 million propagation steps,
