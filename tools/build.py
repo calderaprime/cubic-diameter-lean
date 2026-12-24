@@ -62,12 +62,12 @@ def mem_mb():
 
 
 def repository_modules():
-    """every .lean file of the repository (as committed, if this is a git clone)"""
+    """every .lean file of the repository (as committed, if this is a git clone), without n80/, which has its own check"""
     r = subprocess.run(['git', 'ls-files', '*.lean'], cwd=ROOT, capture_output=True, text=True)
     files = r.stdout.split() if r.returncode == 0 and r.stdout else [
         os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT) for f in fs
         if f.endswith('.lean') and '.lake' not in d]
-    return [f[:-5].replace(os.sep, '.').replace('/', '.') for f in files if not f.replace(os.sep, '/').startswith('tools/')]
+    return [f[:-5].replace(os.sep, '.').replace('/', '.') for f in files if not f.replace(os.sep, '/').startswith(('tools/', 'n80/'))]
 
 
 class Graph:

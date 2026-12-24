@@ -1,0 +1,337 @@
+# refutation: encoder and arguments. The assumptions of the cubes (82 vertices, names with a c: N82_G8_2c20) are in Base.lean, the trees in CubicCasesX_82.lean
+N84_G6: enc20.py --n 84 --g 6 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_0: enc20.py --n 84 --g 7 --case y3.0:2 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_1: enc20.py --n 84 --g 7 --case y2.0:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_2: enc20.py --n 84 --g 7 --case y1.1:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_3: enc20.py --n 84 --g 7 --case y3.0:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_4: enc20.py --n 84 --g 7 --case y2.1:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_5: enc20.py --n 84 --g 7 --case y1.2:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_6: enc20.py --n 84 --g 7 --case y3.0:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_7: enc20.py --n 84 --g 7 --case y2.1:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_8: enc20.py --n 84 --g 7 --case y1.2:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G7_9: enc20.py --n 84 --g 7 --case none --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_0: enc20.py --n 84 --g 8 --case y4.0:2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_1: enc20.py --n 84 --g 8 --case y3.0:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_2: enc20.py --n 84 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_3: enc20.py --n 84 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_4: enc20.py --n 84 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_5: enc20.py --n 84 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_6: enc20.py --n 84 --g 8 --case y1.2:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_7: enc20.py --n 84 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_8: enc20.py --n 84 --g 8 --case B3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_9: enc20.py --n 84 --g 8 --case P1 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G8_10: enc20.py --n 84 --g 8 --case none --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_0: enc20.py --n 84 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_1: enc20.py --n 84 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_2: enc20.py --n 84 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_3: enc20.py --n 84 --g 9 --case P2 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_4: enc20.py --n 84 --g 9 --case B3 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_5: enc20.py --n 84 --g 9 --case P1 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G9_6: enc20.py --n 84 --g 9 --case none --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N84_G10: enc20.py --n 84 --g 10 --gx --lex auto --ex --comm --xsrc 3
+N82_G6: enc20.py --n 82 --g 6 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_0: enc20.py --n 82 --g 7 --case y3.0:2 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_1: enc20.py --n 82 --g 7 --case y2.0:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_2: enc20.py --n 82 --g 7 --case y1.1:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_3: enc20.py --n 82 --g 7 --case y3.0:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_4: enc20.py --n 82 --g 7 --case y2.1:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_5: enc20.py --n 82 --g 7 --case y1.2:3 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_6: enc20.py --n 82 --g 7 --case y3.0:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_7: enc20.py --n 82 --g 7 --case y2.1:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_8: enc20.py --n 82 --g 7 --case y1.2:4 --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G7_9: enc20.py --n 82 --g 7 --case none --order y3.0:2,y2.0:3,y1.1:3,y3.0:3,y2.1:3,y1.2:3,y3.0:4,y2.1:4,y1.2:4 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_0: enc20.py --n 82 --g 8 --case y4.0:2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_1: enc20.py --n 82 --g 8 --case y3.0:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_2c7: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c8: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c9: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c10: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c11: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c12: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c13: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c14: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c15: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c16: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c17: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c18: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c19: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_2c20: enc24.py --n 82 --g 8 --case P4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c0: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c1: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c2: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c3: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c4: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c5: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c6: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c7: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c8: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c9: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c10: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c11: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_3c12: enc24.py --n 82 --g 8 --case y2.1:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c4: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c5: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c6: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c7: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c8: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c9: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c11: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c12: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c13: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c14: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c15: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c16: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c17: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c18: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c20: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c21: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c22: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c24: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c25: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c27: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c31: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c33: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c34: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c36: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c40: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c42: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c44: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c47: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c49: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c51: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c54: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c55: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c56: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c58: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c61: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c63: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c64: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c65: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c66: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c68: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c69: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c72: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c74: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c78: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c81: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c83: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c85: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c88: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c90: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c92: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c95: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c97: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c99: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c100: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c101: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c102: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c103: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c104: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c105: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c107: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c108: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c109: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c110: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c111: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c112: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c113: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c114: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c115: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c116: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c117: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c118: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c119: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c120: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c121: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c122: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c123: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c125: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c126: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c127: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c128: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_4c129: enc24.py --n 82 --g 8 --case P3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c9: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c10: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c11: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c12: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c13: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c14: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c15: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c16: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c17: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c18: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c20: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c21: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c22: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c25: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c28: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c29: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c31: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c32: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c33: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c34: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c38: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c40: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c43: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c45: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c47: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c49: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c51: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c53: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c56: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c58: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c60: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c63: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c65: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c67: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c70: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c72: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c75: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c77: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c78: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c81: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c83: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c84: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c88: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c90: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c91: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c92: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c93: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c94: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c96: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c97: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c98: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c100: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c101: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c103: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c104: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c105: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c106: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c107: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c108: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c109: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c110: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c111: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c112: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c113: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c114: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c115: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c116: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c117: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c118: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c119: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c120: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c121: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c123: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c124: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c125: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c126: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c128: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c129: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c130: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c131: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c132: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c133: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c135: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c136: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c137: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c138: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c139: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c141: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c142: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c143: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c145: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c146: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c149: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c150: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c151: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c152: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c153: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c154: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c155: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c156: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c157: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c158: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c159: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c160: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c161: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c162: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c163: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c165: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c166: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c167: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c168: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c169: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c170: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_5c171: enc24.py --n 82 --g 8 --case A4 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_6: enc20.py --n 82 --g 8 --case y1.2:3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_7c1: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c2: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c3: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c6: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c7: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c11: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c12: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c13: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c14: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_7c15: enc24.py --n 82 --g 8 --case P2 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --std2
+N82_G8_8: enc20.py --n 82 --g 8 --case B3 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_9: enc20.py --n 82 --g 8 --case P1 --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G8_10: enc20.py --n 82 --g 8 --case none --order y4.0:2,y3.0:3,P4,y2.1:3,P3,A4,y1.2:3,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G9_0c0: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c1: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c2: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c3: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c4: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c5: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c8: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c9: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c10: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c11: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c16: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c17: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c18: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c19: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c20: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c21: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c22: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c23: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c24: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c25: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c26: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c27: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c30: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c31: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_0c32: enc24.py --n 82 --g 9 --case P4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c2: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c3: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c4: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c5: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c6: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c7: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c8: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c9: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c10: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c11: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c12: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c13: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c14: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c15: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c16: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c17: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c19: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c20: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c21: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c22: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_1c23: enc24.py --n 82 --g 9 --case P3 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c0: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c1: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c2: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c5: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c6: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_2c7: enc24.py --n 82 --g 9 --case A4 --order P4,P3,A4,P2,B3,P1 --std2
+N82_G9_3: enc20.py --n 82 --g 9 --case P2 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G9_4: enc20.py --n 82 --g 9 --case B3 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G9_5: enc20.py --n 82 --g 9 --case P1 --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G9_6: enc20.py --n 82 --g 9 --case none --order P4,P3,A4,P2,B3,P1 --gx --lex auto --ex --comm --xsrc 3
+N82_G10: enc20.py --n 82 --g 10 --gx --lex auto --ex --comm --xsrc 3

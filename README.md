@@ -16,6 +16,9 @@ They are, by definition (`Iff.rfl`, see `Check.lean`), the statements `DegreeDia
 `Classical.choice` and `Quot.sound`: no `sorry`, no `native_decide`, no `bv_decide`. SAT solvers were used to find them, but their
 answers are not trusted: every step of every refutation is a theorem that Lean's kernel checks.
 
+**Later addition: N(3,5) ≤ 80**, in the folder [`n80/`](n80/README.md), with its own statement, check and list of what was run. It builds on the proof described
+here, which is unchanged. The rest of this page is about the two theorems above.
+
 ## What was known
 
 | | diameter 5 | diameter 6 |
@@ -179,6 +182,7 @@ A search for the word `sorry` finds it once, in `Refutations/N184_G11_y32/Part9.
 | `LeapsInBounds/Proofs/Refutations/<case>/` | one folder per case `N<vertices>_G<girth>[_<split>]`: `Base.lean` (the clause set), `Part0.lean`, ... (the refutation), `Main.lean` (the statement used by the case lists) |
 | `tools/` | `build.py`, `audit.py`, `replay.lean`, `compare.lean`, and for reference the programs that wrote the refutation files |
 | `docs/ENCODING.md` | the clause families, with the reason each one is true (written for diameter 5) |
+| `n80/` | the later theorem N(3,5) ≤ 80; `build.sh`, `tools/build.py` and `tools/audit.py` leave this folder out |
 
 Copied unchanged from the Leaps in Bounds registry (commit `2671a42`, MIT licence): `Statements/DegreeDiameter.lean` and
 `Proofs/DegreeDiameterMoore.lean`, `DegreeDiameterCubicReduce.lean`, `CubicLayers.lean`, `CubicWalks.lean`, `CubicCycles.lean`.
