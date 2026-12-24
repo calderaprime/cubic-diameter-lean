@@ -101,7 +101,7 @@ Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`,
 space and 8 GB of memory. No SAT solver is needed.
 
 ```sh
-git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean   # placeholder address
+git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean
 ./build.sh                  # every declaration through the kernel once
 ./build.sh --replay         # and every module through the kernel once more (the stronger check)
 ```
