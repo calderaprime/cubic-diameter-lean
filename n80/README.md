@@ -110,11 +110,17 @@ statement is that of `Challenge80.lean`. The script's header describes the steps
 * A first run, on the commit before, had stopped at `N82_G8_5c145`: the pattern for part files did not allow a part that uses no clause family. The pattern was
   corrected (`2ce3d1d`), and the run started again from nothing.
 
-The commit after `2ce3d1d` changes `second_kernel.py` (the same case, an empty list of families) and this page. `check.py` reads neither.
+The commits after `2ce3d1d` change only `second_kernel.py` (the same case, an empty list of families) and this page. `check.py` reads neither.
 
 **Ordinary Lean:** `check.py --plain N82_G7_3` passed in the same clone (`lean` and `leanchecker` for each of its five parts). The other new refutations were not checked this way.
 
-**`second_kernel.py`, the whole theorem:** not run yet at this commit; the result is added here afterwards.
+**`second_kernel.py`, the whole theorem: passed on 2026-12-25**, 03:59 to 09:18 UTC (19,110 seconds, `--jobs 12`), in one uninterrupted run at commit
+`27fc1da0845f7549655856871fe2e051ce65a4cd`, in the clone in which `check.py` had passed, on the same PC with nothing else running.
+
+* Result: nanoda accepted all 516 refutations (16,827 part files) and the part above them, with what it uses of Mathlib. Every refutation that the theorem assumes was
+  proved with the same statement, no axioms are left but the three standard ones, and the statement and its definitions (5,478 constants) are those of `Challenge80.lean`.
+* At least 2.6 GB of memory stayed available; the work folder had at most 4.4 GB (looked at once a minute), on top of what `check.py` needs.
+* The release files came from the web server on the same PC again. The commit after `27fc1da` changes this page only.
 
 Not run: `lake comparator` on this theorem and the registry's `scripts/check_lean.lean`. Both load every proof at once; compiled in the ordinary way the refutations would take
 hundreds of gigabytes.
