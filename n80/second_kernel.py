@@ -127,7 +127,7 @@ rm -f "$1.err" "$1.log" "$1.tmp.names"; mv "$1.tmp" "$1"
                 os.remove(f'{r.dir}/{f}')
         open(r.dir + '/key', 'w').write(r.key)
         if not os.path.exists(r.dir + '/pre'):
-            fams = sorted({x.strip() for f in r.files for x in re.search(r'^sat_(?:rup|part) \S+ \[(.*?)\] "', open(f).read(5000), re.M)[1].split(',')})
+            fams = sorted({x.strip() for f in r.files for x in re.search(r'^sat_(?:rup|part) \S+ \[(.*?)\] "', open(f).read(5000), re.M)[1].split(',') if x.strip()})
             n = [r.prob + '.inp', r.prob + '.F'] + [f'{r.prob}.fam.{x}' for x in fams] + [f'{r.prob}.d.{k}.{j}' for k in range(1, 9) for j in range(k)] + STAR
             sh(f'leanexport {r.base} -- {" ".join(n)} > "{r.dir}/pre.tmp" && mv "{r.dir}/pre.tmp" "{r.dir}/pre"')
 

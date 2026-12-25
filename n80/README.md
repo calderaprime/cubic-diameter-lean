@@ -45,8 +45,8 @@ The refutations of the orders 86 to 94 are those of the rest of this repository 
 
 ## Check it yourself
 
-Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, `python3` (standard library only), about 15 GB of free disk space (an estimate) for the
-repository, Mathlib's compiled files and the work in progress, and 8 GB of memory. No SAT solver.
+Needed: Linux (WSL2 will do), [elan](https://github.com/leanprover/elan), `git`, `python3` (standard library only), 15 GB of free disk space for the
+repository, Mathlib's compiled files and the work in progress (measured: 14.5 GB with 8 processes), about 3 GB more if this Lean version is not installed yet, and 8 GB of memory. No SAT solver.
 
 ```sh
 git clone https://github.com/calderaprime/cubic-diameter-lean && cd cubic-diameter-lean
@@ -74,7 +74,7 @@ python3 n80/check.py --plain N82_G10
 
 does both for all parts of one refutation, in order, compiles its `Main.lean` on top and prints the axioms of its theorem. This is how the refutations of N(3,5) ≤ 84 are checked
 (`../build.sh`); for all of N(3,5) ≤ 80 it would take much longer than `satck2`: measured on
-the small refutation `N82_G7_3`, 241 s for its five parts against 24 s.
+the small refutation `N82_G7_3`, 121 s for its five parts, one after the other, against 12 s.
 
 **With an independent kernel.** After `check.py`:
 
@@ -99,7 +99,22 @@ statement is that of `Challenge80.lean`. The script's header describes the steps
 
 ## What was run, and what was not
 
-The figures of the final run from a new clone are added in the commit after this one.
+**`check.py`, the whole theorem: passed on 2026-12-25**, 00:55 to 03:49 UTC (175 minutes), in one uninterrupted run from a new clone of commit
+`2ce3d1d8071d9590467d05659a212dd58d0549b0`, with nothing else running on the PC.
+
+* Result: 1,078 modules compiled; 516 refutations accepted (16,827 part files, 114,507,049 derived clauses, 7,421,929,320 hints): the 336 of the orders 84 and 82, and
+  the 180 of the orders 86 to 94 that the theorem builds on. Axioms of `n35_le_80`: `propext`, `Classical.choice`, `Quot.sound`.
+* PC: 16 threads, WSL2 with 8 GB of memory (Ubuntu 24.04.5, Linux 6.18.58.1), Lean 4.36.0, Python 3.12.3; 8 processes, chosen by the script. The largest process
+  had 3.1 GB, mapped files included; at least 2.5 GB of memory stayed available. The folder, with Mathlib's download cache, had at most 14.5 GB (looked at once a minute).
+* Mathlib's compiled files were downloaded into an empty cache. **The release files came from a web server on the same PC (`--url`), not from GitHub.**
+* A first run, on the commit before, had stopped at `N82_G8_5c145`: the pattern for part files did not allow a part that uses no clause family. The pattern was
+  corrected (`2ce3d1d`), and the run started again from nothing.
+
+The commit after `2ce3d1d` changes `second_kernel.py` (the same case, an empty list of families) and this page. `check.py` reads neither.
+
+**Ordinary Lean:** `check.py --plain N82_G7_3` passed in the same clone (`lean` and `leanchecker` for each of its five parts). The other new refutations were not checked this way.
+
+**`second_kernel.py`, the whole theorem:** not run yet at this commit; the result is added here afterwards.
 
 Not run: `lake comparator` on this theorem and the registry's `scripts/check_lean.lean`. Both load every proof at once; compiled in the ordinary way the refutations would take
 hundreds of gigabytes.
